@@ -1,0 +1,16 @@
+import json, requests, sys
+
+encrypted_seed = "kP42iCARi+98IY4rI3FoSy1YDXtQTS3OS4ziXZsXT8xnQP88oFOFK2OBKM9DHWeLeD6voITpl6dLW2J+2FQ1fe66WRVC3NdiS2i6p8NfHcOqnsDBmcNzxfwySNgl838EDAnN9Oldu7rlnWU0/PZzKrenHDfbkIJoq4ryCr2BA9SuMywuhvJ1o0vaaIt8pgak0Cv7yErvfTUWT/CDLDjtO2NPSrMIasHoQWPz90bU1iJYZyFOPEVjDRO5LlC1piU1Dtuq3vmIn4ZJvngZUOKVAkExFuoS7s64UKfjd4cmsFRx6x2zV77+AbtxFn3MGAqbeKOkQF/vtsrxkqmdqnRky0vh+m0biy/oLzO6hmmhRGW6LHB1UoLhusj4ks544bQwI42clY8kcuoew0nQkTsOmdAerz4PbUgyogRDfyYvnPAjhVbJP5TsPdGCsm5EBex7droa+noAvxznmwKHzifPA9uLCpMKTq282OR+pVxF1bPxYieV3u7DWVu5wHyj4kXYFx8sqBboL8IrEHOGvmpyxgDacA0t3hTdMSPs/zB7g/z+9SZF5o3jrOKStWVqD8m1x62ilhI0/Ze5I+jnafCJNztlk+rHqzjeWogDIJFSOJtO1YsrXVPymnDU5GVy8J0b9F7HL0oY6IMdCWd50Z7gVpTb+R6LaXp0j71X49t+zU8="
+
+payload = {
+    "encrypted_seed": encrypted_seed,
+    "github_repo": "https://github.com/riyaz7799/pki-2fa--23A91A05B3"
+}
+
+try:
+    resp = requests.post("http://localhost:3000/totp/generate", json=payload, timeout=10)
+    print("Status:", resp.status_code)
+    print(resp.text)
+except Exception as e:
+    print("Request error:", e)
+    sys.exit(1)
